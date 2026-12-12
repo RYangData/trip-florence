@@ -2,6 +2,8 @@
 
 A web app for a long weekend in Florence with family, flying into Pisa: a day plan, a map, sights, food, a few Tuscan recipes, a music page and the travel documents (shown blurred). A later redesign at `/v2` sets the guide over Renaissance paintings.
 
+Live: https://florence-app-zeta.vercel.app
+
 ## Features
 
 - Pages for the itinerary, map, sights, food, recipes, music and tickets
