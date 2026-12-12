@@ -27,7 +27,7 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   title: "Firenze 2026 — a Florentine escape",
   description:
-    "A Renaissance trip companion for Florence, Fri 4 → Mon 7 Sept 2026 — for Richard, Tessie, Uncle Peter & Auntie Hope. Itinerary, trip map, top sights & food.",
+    "A Renaissance trip companion for Florence, Fri 4 → Mon 7 Sept 2026, a family trip. Itinerary, trip map, top sights & food.",
 };
 
 export default function RootLayout({

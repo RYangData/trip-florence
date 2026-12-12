@@ -24,8 +24,8 @@ export default function Overview() {
       title={pick(lang, "Firenze 2026", "佛罗伦萨 2026")}
       intro={pick(
         lang,
-        "Fri 4 → Mon 7 Sept · Richard & Tessie, with Uncle Peter & Auntie Hope. Fly into Pisa (sleep there Fri), Florence Sat–Mon in San Marco. Sat & Sun are the main sightseeing days; Monday Rich & Tessie work while Peter & Hope explore (indoor picks — it's 36°C).",
-        "9 月 4 日（周五）→ 9 月 7 日（周一）· Richard 与 Tessie，同行的还有 Peter 叔叔与 Hope 阿姨。飞抵比萨（周五宿比萨），周六至周一住佛罗伦萨圣马可。周六与周日为主要观光日；周一 Rich 与 Tessie 工作，Peter 与 Hope 出游（室内为主——当天 36°C）。"
+        "Fri 4 → Mon 7 Sept · a family trip for four. Fly into Pisa (sleep there Fri), Florence Sat–Mon in San Marco. Sat & Sun are the main sightseeing days; on Monday two of us work while the others explore (indoor picks — it's 36°C).",
+        "9 月 4 日（周五）→ 9 月 7 日（周一）· 四人家庭旅行。飞抵比萨（周五宿比萨），周六至周一住佛罗伦萨圣马可。周六与周日为主要观光日；周一两人工作，其他人出游（室内为主——当天 36°C）。"
       )}
     >
       {/* Hero image — vibe-reviewed 9.5/10 Duomo-from-the-hills at blue hour */}

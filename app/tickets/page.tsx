@@ -55,10 +55,10 @@ export default function TicketsPage() {
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             {[
-              { who: "Richard", seat: "•••", queue: pick(lang, "Priority", "优先"), src: "/boarding/richard-fr1413.png", ref: "••••••" },
-              { who: "Tessie", seat: "•••", queue: pick(lang, "Non-Priority", "非优先"), src: "/boarding/tessie-fr1413.png", ref: "••••••" },
-              { who: "Peter", seat: "•••", queue: pick(lang, "Priority", "优先"), src: "/boarding/peter-fr1413.png", ref: "••••••" },
-              { who: "Hope", seat: "•••", queue: pick(lang, "Non-Priority", "非优先"), src: "/boarding/hope-fr1413.png", ref: "••••••" },
+              { who: "Richard", seat: "•••", queue: pick(lang, "Priority", "优先"), src: "/boarding/pass-1.png", ref: "••••••" },
+              { who: "Tessie", seat: "•••", queue: pick(lang, "Non-Priority", "非优先"), src: "/boarding/pass-2.png", ref: "••••••" },
+              { who: "Peter", seat: "•••", queue: pick(lang, "Priority", "优先"), src: "/boarding/pass-3.png", ref: "••••••" },
+              { who: "Hope", seat: "•••", queue: pick(lang, "Non-Priority", "非优先"), src: "/boarding/pass-4.png", ref: "••••••" },
             ].map((b) => (
               <div key={b.who} className="rounded-2xl border border-gold/30 bg-white/70 p-3">
                 <div className="mb-2 flex items-center justify-between gap-2">
@@ -81,8 +81,8 @@ export default function TicketsPage() {
           <p className="mt-2 text-[11px] text-ink/55">
             {pick(
               lang,
-              "All four on FR1413 (STN → PSA, Sat 4 Sep). Booking references and seats are hidden for privacy. Priority: Richard & Peter. (Return FR587 passes appear in the app closer to Mon 7 Sep.)",
-              "四人同乘 FR1413（斯坦斯特德 → 比萨，9 月 4 日）。订座号与座位已隐藏以保护隐私。优先登机：Richard 与 Peter。（回程 FR587 登机牌将在 9 月 7 日临近时于 App 中出现。）"
+              "All four on the same outbound flight (STN → PSA, Sat 4 Sep). Booking references and seats are hidden for privacy. Priority: Richard & Peter. (Return passes appear in the app closer to Mon 7 Sep.)",
+              "四人同乘同一去程航班（斯坦斯特德 → 比萨，9 月 4 日）。订座号与座位已隐藏以保护隐私。优先登机：Richard 与 Peter。（回程登机牌将在 9 月 7 日临近时于 App 中出现。）"
             )}
           </p>
         </section>

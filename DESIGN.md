@@ -49,7 +49,7 @@ The Florence trip guide for 4 to 7 September 2026 (`/v2`). Same itinerary, sight
 
 ## Rules
 
-- Seven text styles, listed above. Nothing else. Check with the audit in `~/Projects/_backups/20261125/shots/florence-app/check.mjs`, which lists every rendered font size.
+- Seven text styles, listed above. Nothing else. Check with a font-size audit of the rendered page (a script that lists every rendered font size; not included in this repository).
 - One card. Shortcuts, stops, the map panel, notes, places, concerts, flights, stays, the two accordions and the date stamp all share it. Emphasis comes from type and spacing. Items inside an accordion are separated by a rule, never by a second card.
 - Green means something you can do; rust means something to read. Gilt is for lines.
 - Glass only where the fresco is behind it (cards, header, palette). If text on glass drops below 7:1, raise the opacity, do not remove the blur.
