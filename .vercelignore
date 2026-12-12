@@ -1,0 +1,5 @@
+# Never deployed: originals of personal documents, local notes and tool output.
+/_private
+/.playwright-mcp
+/BRIEF.md
+/DEPLOYMENT_SUMMARY.md

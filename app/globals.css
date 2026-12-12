@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RENAISSANCE FLORENCE palette — parchment, gold leaf, verdigris green,
+   Florentine vermilion, Bordeaux & sepia ink. The raw vars keep the SAME
+   NAMES the components already use (teal/terracotta/gold/…), so remapping
+   them here re-skins the entire app at once.
+   ═══════════════════════════════════════════════════════════════════════ */
+:root {
+  --cream: #f3ead2;        /* aged parchment (light text-on-dark accents) */
+  --cream-deep: #e4d4b0;   /* deeper vellum           */
+  --sand: #c8ad84;         /* raw canvas / linen      */
+  --teal: #2f8a76;         /* verdigris (primary, a touch brighter for dark bg) */
+  --teal-deep: #86d9c4;    /* light verdigris — for headings on dark panels */
+  --turquoise: #3fae97;    /* patina highlight        */
+  --terracotta: #e0794f;   /* Florentine vermilion (lightened for dark bg) */
+  --terracotta-deep: #eaa07a;
+  --gold: #d8ab4a;         /* gold leaf               */
+  --gold-soft: #ecd699;    /* gilt highlight          */
+  --ink: #ece0c4;          /* now the LIGHT body text on dark canvas */
+  --plum: #d98aa0;         /* Bordeaux / porphyry (lightened)  */
+  --lapis: #7f9bde;        /* ultramarine accent (lightened)   */
+
+  /* Dark old-master canvas tones */
+  --canvas: #241a10;       /* dark walnut/bistre base */
+  --canvas-2: #2f2113;     /* warmer umber            */
+  --panel: #33261a;        /* raised panel/card base  */
+
+  --background: var(--canvas);
+  --foreground: var(--cream);
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-sand: var(--sand);
+  --color-teal: var(--teal);
+  --color-tealdeep: var(--teal-deep);
+  --color-turquoise: var(--turquoise);
+  --color-terracotta: var(--terracotta);
+  --color-terracottadeep: var(--terracotta-deep);
+  --color-gold: var(--gold);
+  --color-goldsoft: var(--gold-soft);
+  --color-ink: var(--ink);
+  --color-plum: var(--plum);
+  --color-lapis: var(--lapis);
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Cormorant Garamond for display; Inter kept for body legibility */
+  --font-serif: var(--font-cormorant), var(--font-fraunces), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1200px 620px at 12% -8%, rgba(47, 138, 118, 0.20) 0%, transparent 55%),
+    radial-gradient(1000px 540px at 100% 0%, rgba(192, 68, 38, 0.18) 0%, transparent 52%),
+    radial-gradient(1100px 900px at 50% 128%, rgba(198, 154, 62, 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, var(--canvas) 0%, var(--canvas-2) 55%, var(--canvas) 100%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* ── Drifting Renaissance fresco layers (behind everything) ──────────────
+   Two public-domain Botticelli paintings float & breathe very slowly at low
+   opacity, with a warm multiply blend, over a parchment wash + vignette.    */
+.fresco-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fresco-layer {
+  position: absolute;
+  inset: -12%;
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: soft-light;
+  will-change: transform, opacity;
+}
+.fresco-a {
+  opacity: 0.22;
+  animation: fresco-drift-a 90s ease-in-out infinite alternate;
+}
+.fresco-b {
+  opacity: 0.18;
+  animation: fresco-drift-b 120s ease-in-out infinite alternate;
+}
+/* Warm dark wash + vignette so text stays legible over the frescoes */
+.fresco-wash {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 100% at 50% 35%, transparent 42%, rgba(15, 10, 4, 0.55) 100%),
+    linear-gradient(180deg, rgba(28, 20, 11, 0.34), rgba(28, 20, 11, 0.52));
+}
+/* Canvas-weave + gilded diamond texture inspired by Renaissance panel painting */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    /* fine canvas weave */
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.04) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.04) 0 1px, transparent 1px 3px),
+    /* gilded diamond lattice */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c69a3e' stroke-width='1' stroke-opacity='0.4'%3E%3Cpath d='M36 2 L70 36 L36 70 L2 36 Z'/%3E%3Cpath d='M36 16 L56 36 L36 56 L16 36 Z'/%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 3px 3px, 3px 3px, 72px 72px;
+  mix-blend-mode: overlay;
+}
+
+@keyframes fresco-drift-a {
+  0%   { transform: scale(1.05) translate3d(-1.5%, -1%, 0); opacity: 0.09; }
+  100% { transform: scale(1.14) translate3d(2%, 1.5%, 0);   opacity: 0.13; }
+}
+@keyframes fresco-drift-b {
+  0%   { transform: scale(1.12) translate3d(2%, 1%, 0);     opacity: 0.06; }
+  100% { transform: scale(1.05) translate3d(-2%, -1.5%, 0); opacity: 0.10; }
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+  letter-spacing: 0.01em;
+}
+
+/* Gilded hairline divider */
+.hairline {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-soft) 18%,
+    var(--gold) 50%,
+    var(--gold-soft) 82%,
+    transparent
+  );
+  box-shadow: 0 0 8px -2px rgba(176, 135, 44, 0.5);
+}
+
+/* Raised dark panel with gilt edge (old-master framed look) */
+.card-soft {
+  background: linear-gradient(180deg, rgba(60, 46, 30, 0.92), rgba(43, 32, 20, 0.92));
+  backdrop-filter: blur(9px);
+  border: 1px solid rgba(198, 154, 62, 0.4);
+  box-shadow: 0 16px 44px -22px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(233, 208, 138, 0.12);
+}
+
+/* On the dark theme, the components' translucent-white cards become warm dark
+   panels automatically, so we don't have to touch every component. */
+[class*="bg-white/"] {
+  background-color: rgba(52, 39, 25, 0.82) !important;
+  border-color: rgba(198, 154, 62, 0.22);
+}
+
+/* ── Leaflet map polish (dark theme) ── */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #1c140b;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(198, 154, 62, 0.45);
+  background: #33261a;
+  color: var(--cream);
+}
+.leaflet-popup-content {
+  margin: 0;
+  width: 232px !important;
+}
+.leaflet-popup-tip {
+  box-shadow: none;
+  background: #33261a;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  color: var(--cream);
+  background: #33261a;
+}
+
+/* Custom teardrop pin (gilt-edged) */
+.tr-pin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--teal);
+  border: 2px solid #f7f0dd;
+  box-shadow: 0 6px 14px -4px rgba(43, 32, 19, 0.6);
+}
+.tr-pin span {
+  transform: rotate(45deg);
+  font-size: 13px;
+  line-height: 1;
+}
+.tr-pin.is-visited { background: var(--turquoise); }
+.tr-pin.is-fav { background: var(--gold); }
+.tr-pin.is-day { background: var(--terracotta); }
+
+.thin-scroll::-webkit-scrollbar { width: 8px; }
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(176, 135, 44, 0.45);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fresco-a, .fresco-b { animation: none; }
+}
+
+/* Personal values hidden on purpose (see components/Masked.tsx). */
+.masked {
+  display: inline-block;
+  padding: 0 0.5em;
+  border: 1px dashed currentColor;
+  border-radius: 999px;
+  font-size: 0.85em;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  opacity: 0.8;
+  user-select: none;
+}

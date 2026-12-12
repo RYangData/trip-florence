@@ -1,0 +1,2010 @@
+/* "Affresco" — the /v2 design system. Tokens and rules are documented in
+   DESIGN.md at the project root. Everything is scoped to .voyage so the
+   original routes are unaffected. */
+.voyage {
+  /* colour */
+  --v-ink: #2a221c;
+  --v-muted: #4d3f34;
+  --v-green: #1a4a3c;
+  --v-green-deep: #143a2f;
+  --v-rust: #7a2a1b;
+  --v-gilt: #b08a45;
+  --v-cream: #fbf1d6;
+  --v-gold-text: #f0cf8a;
+  --v-paper: #f4ebd6;
+  --v-line: rgb(42 34 28 / 0.14);
+  --v-line-strong: rgb(42 34 28 / 0.28);
+  /* the one card */
+  --v-card-bg: rgb(255 251 240 / 0.72);
+  --v-card-radius: 14px;
+  --v-card-pad: 24px;
+  --v-card-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.75), 0 1px 2px rgb(42 34 28 / 0.06),
+    0 12px 32px -12px rgb(42 34 28 / 0.18);
+  --v-control-radius: 10px;
+  /* type */
+  --v-display:
+    var(--font-display), "Songti SC", "Noto Serif SC", Georgia, serif;
+  --v-text:
+    var(--font-text), "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  /* shared components (map, music button) read these */
+  --teal: #1a4a3c;
+  --teal-deep: #2a221c;
+  --terracotta: #7a2a1b;
+  --gold: #b08a45;
+  --gold-soft: #1a4a3c;
+  --ink: #2a221c;
+  --cream: #f4ebd6;
+  --canvas: #f4ebd6;
+  --panel: #fffbf0;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  color: var(--v-ink);
+  font: 400 16px/1.65 var(--v-text);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+/* Step 5: Botticelli's Primavera, fixed behind the whole page. */
+.voyage::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  height: 100lvh;
+  background: #143a2f url("/art/botticelli-primavera.jpg") center 40% / cover;
+}
+.voyage *,
+.voyage *::before,
+.voyage *::after {
+  box-sizing: border-box;
+}
+.voyage ::selection {
+  background: #e6cd94;
+  color: var(--v-ink);
+}
+.voyage a {
+  text-decoration: none;
+}
+.voyage button,
+.voyage summary,
+.voyage a {
+  -webkit-tap-highlight-color: transparent;
+}
+.voyage button,
+.voyage summary {
+  cursor: pointer;
+}
+.voyage a,
+.voyage button {
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s,
+    transform 0.18s;
+}
+.voyage :focus-visible {
+  outline: 3px solid var(--v-rust);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.voyage .v-palazzo :focus-visible,
+.voyage .v-signoff :focus-visible {
+  outline-color: var(--v-gold-text);
+}
+.voyage [id] {
+  scroll-margin-top: 96px;
+}
+.voyage h1,
+.voyage h2,
+.voyage h3,
+.voyage h4,
+.voyage p {
+  margin: 0;
+}
+.voyage h1,
+.voyage h2,
+.voyage h3,
+.voyage h4 {
+  text-wrap: balance;
+}
+.voyage img {
+  display: block;
+  max-width: 100%;
+}
+.v-container {
+  width: min(1200px, calc(100% - 96px));
+  margin-inline: auto;
+}
+
+/* ── Type scale: seven styles, nothing else ─────────────────────────────── */
+.voyage .v-hero h1 {
+  font: 400 clamp(52px, 7.2vw, 104px) / 0.98 var(--v-display);
+  letter-spacing: -0.01em;
+}
+.voyage .v-section-heading h2,
+.voyage .v-gallery-heading h2,
+.voyage .v-signoff h2 {
+  font: 400 clamp(34px, 3.8vw, 52px) / 1.1 var(--v-display);
+}
+.voyage .v-brand,
+.voyage .v-day-heading h3,
+.voyage .v-map-heading h3,
+.voyage .v-place-body h3,
+.voyage .v-music-card h3,
+.voyage .v-stay-card h3,
+.voyage .v-artwork h3,
+.voyage .v-shortcut h2,
+.voyage .v-flight-route strong,
+.voyage .v-date-stamp strong,
+.voyage .v-day-number,
+.voyage .v-image-caption p,
+.voyage .v-margin-note > span,
+.voyage .v-gallery-heading > p {
+  font: 400 28px/1.2 var(--v-display);
+}
+.voyage .v-stop-card h4,
+.voyage .v-note h4,
+.voyage .v-pass h3,
+.voyage .v-boarding-card h3,
+.voyage .v-day-tabs strong,
+.voyage summary,
+.voyage .v-flight-date,
+.voyage .v-palette-input {
+  font: 700 17px/1.4 var(--v-text);
+}
+.voyage .v-section-description,
+.voyage .v-day-heading > p,
+.voyage .v-stop-card p,
+.voyage .v-place-body > p,
+.voyage .v-music-card > p,
+.voyage .v-flight-card > p,
+.voyage .v-stay-card p,
+.voyage .v-pass-content > p,
+.voyage .v-boarding-content > p,
+.voyage .v-pass p,
+.voyage .v-shortcut > p,
+.voyage .v-artwork p {
+  font: 400 16px/1.65 var(--v-text);
+}
+.voyage .v-desktop-nav a,
+.voyage .v-mobile-nav a,
+.voyage .v-text-link,
+.voyage .v-quiet-button,
+.voyage .v-travellers,
+.voyage .v-trip-strip strong,
+.voyage .v-shortcut-link,
+.voyage .v-stop-meta time,
+.voyage .v-map-caption,
+.voyage .v-map-help,
+.voyage .v-note p,
+.voyage .v-margin-note p,
+.voyage .v-discovery-map > p,
+.voyage .v-fineprint,
+.voyage .v-art-credit,
+.voyage .v-footer,
+.voyage .v-flight-route > div > span,
+.voyage .v-boarding-card p,
+.voyage .v-boarding-card small,
+.voyage .v-stop-card small,
+.voyage .v-place-tip,
+.voyage .v-guide-tabs button,
+.voyage .v-filters button,
+.voyage .v-map-switch button,
+.voyage .v-result-count,
+.voyage .v-palette-option,
+.voyage .v-day-tabs small {
+  font: 400 14px/1.55 var(--v-text);
+}
+.voyage .v-eyebrow,
+.voyage .v-button,
+.voyage .v-language,
+.voyage .v-search,
+.voyage .v-pill,
+.voyage .v-confirmed,
+.voyage .v-kind,
+.voyage .v-main-day,
+.voyage .v-photo-label,
+.voyage .v-image-caption > span,
+.voyage .v-date-stamp > span,
+.voyage .v-palazzo-caption,
+.voyage .v-trip-strip > div > span,
+.voyage .v-trip-year,
+.voyage .v-list-heading,
+.voyage .v-stop-rail > span,
+.voyage .v-place-number,
+.voyage .v-place-badge,
+.voyage .v-flight-line > span,
+.voyage .v-nav-group-label,
+.voyage .v-palette-group > p,
+.voyage .v-palette-foot,
+.voyage .v-palette-option small,
+.voyage summary > span:last-child,
+.voyage .v-avatars span {
+  font: 700 12px/1.4 var(--v-text);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.voyage .v-muted,
+.voyage .v-section-description,
+.voyage .v-day-heading > p,
+.voyage .v-stop-card p,
+.voyage .v-place-body > p,
+.voyage .v-flight-card > p,
+.voyage .v-stay-card p,
+.voyage .v-pass p,
+.voyage .v-pass-content > p,
+.voyage .v-boarding-content > p,
+.voyage .v-shortcut > p,
+.voyage .v-artwork p,
+.voyage .v-map-help,
+.voyage .v-note p,
+.voyage .v-margin-note p,
+.voyage .v-discovery-map > p,
+.voyage .v-fineprint,
+.voyage .v-art-credit,
+.voyage .v-boarding-card p,
+.voyage .v-boarding-card small,
+.voyage .v-stop-card small,
+.voyage .v-result-count,
+.voyage .v-list-heading,
+.voyage .v-kind,
+.voyage .v-day-tabs small {
+  color: var(--v-muted);
+}
+.voyage .v-desktop-nav a,
+.voyage .v-mobile-nav a,
+.voyage .v-text-link,
+.voyage .v-quiet-button,
+.voyage .v-shortcut-link,
+.voyage .v-stop-meta time,
+.voyage .v-map-caption,
+.voyage .v-guide-tabs button,
+.voyage .v-trip-strip strong,
+.voyage .v-travellers strong {
+  font-weight: 700;
+}
+
+/* ── The one card ───────────────────────────────────────────────────────── */
+.voyage .v-shortcut,
+.voyage .v-stop-card,
+.voyage .v-map-card,
+.voyage .v-note,
+.voyage .v-place-card,
+.voyage .v-music-card,
+.voyage .v-flight-card,
+.voyage .v-stay-card,
+.voyage .v-pass-strategy,
+.voyage .v-boarding,
+.voyage .v-date-stamp {
+  padding: var(--v-card-pad);
+  color: var(--v-ink);
+  background: var(--v-card-bg);
+  border: 1px solid var(--v-line);
+  border-radius: var(--v-card-radius);
+  box-shadow: var(--v-card-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.v-header {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  background: rgb(250 244 228 / 0.9);
+  border-bottom: 1px solid var(--v-line);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+.v-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 72px;
+}
+.voyage .v-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--v-ink);
+  white-space: nowrap;
+}
+.v-brand-mark {
+  display: grid;
+  place-items: center;
+  color: var(--v-rust);
+}
+.v-brand-mark svg {
+  width: 26px;
+  height: 26px;
+}
+.v-brand-dot {
+  color: var(--v-rust);
+}
+.v-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.v-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.v-nav-group + .v-nav-group {
+  margin-left: 12px;
+  padding-left: 16px;
+  border-left: 1px solid var(--v-line-strong);
+}
+.voyage .v-nav-group-label {
+  margin-right: 6px;
+  color: var(--v-muted);
+}
+.voyage .v-desktop-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: var(--v-control-radius);
+  color: var(--v-ink);
+}
+.voyage .v-desktop-nav a:hover {
+  background: rgb(26 74 60 / 0.1);
+}
+.voyage .v-desktop-nav a[aria-current="true"] {
+  background: var(--v-green);
+  color: var(--v-cream);
+}
+.v-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.voyage .v-language,
+.voyage .v-search,
+.voyage .v-menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 12px;
+  color: var(--v-ink);
+  border: 1px solid var(--v-line-strong);
+  border-radius: var(--v-control-radius);
+  background: rgb(255 251 240 / 0.6);
+}
+.voyage .v-language:hover,
+.voyage .v-search:hover,
+.voyage .v-menu-button:hover {
+  border-color: var(--v-green);
+  background: #fffbf0;
+}
+.voyage .v-search kbd {
+  font: inherit;
+  color: var(--v-muted);
+}
+.v-search svg,
+.v-menu-button svg {
+  width: 18px;
+  height: 18px;
+}
+.v-menu-button {
+  display: none !important;
+}
+.v-mobile-nav {
+  padding: 8px 20px 20px;
+  border-top: 1px solid var(--v-line);
+}
+.voyage .v-mobile-nav .v-nav-group-label {
+  margin: 16px 0 4px;
+}
+.voyage .v-mobile-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  color: var(--v-ink);
+  border-bottom: 1px solid var(--v-line);
+}
+.voyage .v-mobile-nav a[aria-current="true"] {
+  color: var(--v-green);
+}
+.v-skip {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1300;
+  padding: 10px 16px;
+  color: var(--v-ink);
+  background: #fffbf0;
+  border-radius: var(--v-control-radius);
+  transform: translateY(-200%);
+}
+.v-skip:focus {
+  transform: translateY(0);
+}
+
+/* ── Buttons, links, pills ──────────────────────────────────────────────── */
+.voyage .v-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 14px 22px;
+  color: var(--v-cream);
+  background: var(--v-green);
+  border: 1px solid var(--v-green);
+  border-radius: var(--v-control-radius);
+  box-shadow: 0 1px 2px rgb(42 34 28 / 0.12);
+}
+.voyage .v-button:hover,
+.voyage .v-button:focus-visible {
+  background: var(--v-green-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -10px rgb(20 58 47 / 0.6);
+}
+.voyage .v-button:active {
+  transform: translateY(0);
+}
+.voyage .v-button-small {
+  min-height: 44px;
+  padding: 10px 16px;
+}
+.voyage .v-palazzo .v-button,
+.voyage .v-signoff .v-button {
+  color: var(--v-ink);
+  background: var(--v-gold-text);
+  border-color: var(--v-gold-text);
+}
+.voyage .v-palazzo .v-button:hover,
+.voyage .v-palazzo .v-button:focus-visible,
+.voyage .v-signoff .v-button:hover,
+.voyage .v-signoff .v-button:focus-visible {
+  background: #f7dfaa;
+}
+/* Step 4: the label swaps from the action to the outcome. Both labels share
+   one grid cell, so the button never changes size. */
+.v-win-labels {
+  display: grid;
+  text-align: left;
+}
+.v-win-labels > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
+}
+.v-win-get {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.v-button:hover .v-win-do,
+.v-button:focus-visible .v-win-do {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.v-button:hover .v-win-get,
+.v-button:focus-visible .v-win-get {
+  opacity: 1;
+  transform: translateY(0);
+}
+.v-win-arrow {
+  display: grid;
+}
+.v-button:hover .v-win-arrow,
+.v-button:focus-visible .v-win-arrow {
+  animation: v-nudge 0.9s ease-in-out infinite;
+}
+.voyage .v-quiet-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding-inline: 18px;
+  color: var(--v-cream);
+  border: 1px solid rgb(251 241 214 / 0.5);
+  border-radius: var(--v-control-radius);
+}
+.voyage .v-quiet-button:hover {
+  background: rgb(251 241 214 / 0.14);
+  border-color: var(--v-cream);
+}
+.voyage .v-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--v-rust);
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.v-text-link svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.voyage .v-text-link:hover {
+  color: #5e1f13;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.voyage .v-text-link[aria-pressed="true"] {
+  color: var(--v-green);
+}
+.voyage .v-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--v-rust);
+}
+.voyage .v-pill,
+.voyage .v-confirmed,
+.voyage .v-main-day,
+.voyage .v-place-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  color: var(--v-green);
+  background: rgb(26 74 60 / 0.09);
+  border: 1px solid rgb(26 74 60 / 0.28);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.v-confirmed::before {
+  content: "✓";
+}
+.v-card-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 8px;
+}
+.v-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.voyage .v-fineprint {
+  margin-top: 20px;
+  max-width: 80ch;
+}
+
+/* ── Hero: the painted hall ─────────────────────────────────────────────── */
+.voyage .v-palazzo {
+  color: var(--v-cream);
+  background: linear-gradient(
+    90deg,
+    rgb(16 48 40 / 0.95) 0%,
+    rgb(16 48 40 / 0.9) 45%,
+    rgb(16 48 40 / 0.78) 100%
+  );
+}
+.v-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 72px;
+  padding-block: 72px 64px;
+}
+.v-hero-copy {
+  animation: v-rise 0.6s ease-out both;
+}
+.voyage .v-hero-copy > .v-eyebrow {
+  color: var(--v-gold-text);
+}
+.voyage .v-hero h1 {
+  margin-top: 20px;
+}
+.voyage .v-hero h1 em {
+  font-style: normal;
+  color: var(--v-gold-text);
+}
+.voyage .v-hero-intro {
+  max-width: 46ch;
+  margin-top: 24px;
+  color: var(--v-cream);
+}
+.v-hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.voyage .v-travellers {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+  color: var(--v-cream);
+}
+.v-avatars {
+  display: flex;
+  padding-left: 8px;
+}
+.voyage .v-avatars span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: -8px;
+  color: var(--v-ink);
+  background: var(--v-gold-text);
+  border: 2px solid #17392f;
+  border-radius: 50%;
+  letter-spacing: 0;
+}
+.v-travellers strong {
+  display: block;
+}
+.v-hero-visual {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 440px;
+  height: 520px;
+  border: 1px solid var(--v-gold-text);
+  border-radius: 220px 220px var(--v-card-radius) var(--v-card-radius);
+  background: #17392f;
+  box-shadow:
+    0 0 0 8px rgb(240 207 138 / 0.14),
+    0 30px 60px -20px rgb(4 20 16 / 0.7);
+  animation: v-rise 0.8s 0.08s ease-out both;
+}
+.v-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.v-hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(0deg, rgb(12 34 28 / 0.9), transparent 45%);
+  pointer-events: none;
+}
+.v-arch-seal {
+  position: absolute;
+  z-index: 3;
+  top: -28px;
+  left: calc(50% - 26px);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 56px;
+  color: var(--v-gold-text);
+  background: #17392f;
+  border: 1px solid var(--v-gold-text);
+  border-radius: 50%;
+}
+.v-arch-seal svg {
+  width: 30px;
+  height: 36px;
+}
+.voyage .v-photo-label {
+  position: absolute;
+  z-index: 1;
+  top: 72px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  color: #fff;
+  white-space: nowrap;
+  background: rgb(12 34 28 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 999px;
+  transform: translateX(-50%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.v-photo-label > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--v-gold-text);
+}
+.v-image-caption {
+  position: absolute;
+  z-index: 1;
+  bottom: 28px;
+  left: 28px;
+  right: 150px;
+  color: #fff;
+}
+.voyage .v-image-caption > span {
+  color: var(--v-gold-text);
+}
+.voyage .v-image-caption p {
+  margin-top: 6px;
+}
+.voyage .v-date-stamp {
+  position: absolute;
+  z-index: 2;
+  right: -28px;
+  bottom: -24px;
+  width: 172px;
+  padding: 16px;
+  text-align: center;
+  background: rgb(255 251 240 / 0.94);
+}
+.voyage .v-date-stamp > span {
+  display: block;
+  color: var(--v-muted);
+}
+.voyage .v-date-stamp strong {
+  display: block;
+  margin-block: 4px;
+}
+.v-date-stamp strong span {
+  margin-inline: 4px;
+  color: var(--v-rust);
+}
+.voyage .v-palazzo-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(1200px, calc(100% - 96px));
+  margin: 0 auto;
+  padding-bottom: 24px;
+  color: var(--v-cream);
+}
+
+/* ── The parchment sheet over the fresco ────────────────────────────────── */
+.v-sheet,
+.voyage .v-footer-wrap {
+  background: rgb(244 235 214 / 0.93);
+}
+.v-trip-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--v-line);
+}
+.v-trip-strip > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.v-trip-strip > div > svg {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--v-rust);
+}
+.voyage .v-trip-strip > div > span,
+.voyage .v-trip-year {
+  color: var(--v-muted);
+}
+.voyage .v-trip-strip strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--v-ink);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.v-trip-strip strong span {
+  margin-inline: 4px;
+  color: var(--v-rust);
+}
+.v-trip-year {
+  white-space: nowrap;
+}
+
+/* ── Gallery ────────────────────────────────────────────────────────────── */
+.v-gallery {
+  padding-top: 72px;
+}
+.v-gallery-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+.voyage .v-gallery-heading h2 {
+  margin-top: 12px;
+}
+.voyage .v-gallery-heading > p {
+  max-width: 300px;
+  color: var(--v-muted);
+}
+.v-art-gallery {
+  display: grid;
+  grid-template-columns: 1.15fr 0.9fr 1.15fr;
+  align-items: start;
+  gap: 32px;
+}
+.voyage .v-artwork {
+  display: block;
+  color: var(--v-ink);
+}
+.v-artwork figure {
+  margin: 0;
+}
+.v-art-frame {
+  height: 240px;
+  padding: 6px;
+  background: #fffbf0;
+  border: 1px solid var(--v-gilt);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.v-art-frame img,
+.v-art-frame .v-photo-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.v-artwork:hover .v-art-frame {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 30px -18px rgb(42 34 28 / 0.5);
+}
+.v-artwork-venus img {
+  object-position: 45% center;
+}
+.v-artwork-dome .v-art-frame,
+.v-artwork-dome img {
+  border-radius: 160px 160px 0 0;
+}
+.v-artwork-spring img {
+  object-position: 63% center;
+}
+.v-artwork figcaption {
+  padding-top: 20px;
+}
+.voyage .v-artwork h3 {
+  margin-top: 8px;
+}
+.voyage .v-artwork p {
+  margin-top: 8px;
+}
+.voyage .v-art-credit {
+  margin-top: 24px;
+  text-align: center;
+}
+.v-gallery-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 24px;
+  color: var(--v-gilt);
+}
+.v-gallery-ornament svg {
+  width: 28px;
+  height: 36px;
+}
+.v-gallery-ornament span {
+  width: 96px;
+  height: 1px;
+  background: var(--v-gilt);
+}
+
+/* ── Shortcuts ──────────────────────────────────────────────────────────── */
+.v-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.voyage .v-shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+}
+.voyage .v-shortcut:hover,
+.voyage .v-place-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--v-line-strong);
+}
+.v-shortcut-photo > img,
+.v-shortcut-photo > .v-photo-fallback {
+  width: calc(100% + 48px);
+  max-width: none;
+  height: 132px;
+  margin: -24px -24px 20px;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.v-shortcut-photo > div:not(.v-photo-fallback) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+}
+.voyage .v-shortcut h2 {
+  margin-block: 8px;
+}
+.v-tile-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  color: var(--v-rust);
+  border: 1px solid var(--v-line-strong);
+  border-radius: var(--v-control-radius);
+}
+.v-tile-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.voyage .v-shortcut-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--v-rust);
+}
+.v-shortcut-link svg {
+  flex-shrink: 0;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.v-section {
+  padding-block: 88px;
+}
+.v-discover-section,
+.v-essentials-section {
+  border-top: 1px solid var(--v-line);
+}
+.v-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 32px;
+}
+.v-section-heading .v-eyebrow {
+  margin-bottom: 12px;
+}
+.voyage .v-section-heading .v-eyebrow > span {
+  padding-right: 10px;
+  border-right: 1px solid var(--v-line-strong);
+}
+.voyage .v-section-description {
+  max-width: 44ch;
+}
+
+/* ── Itinerary ──────────────────────────────────────────────────────────── */
+.v-day-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.voyage .v-day-tabs button,
+.voyage .v-guide-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 16px;
+  color: var(--v-ink);
+  text-align: left;
+  background: rgb(255 251 240 / 0.6);
+  border: 1px solid var(--v-line-strong);
+  border-radius: var(--v-control-radius);
+}
+.voyage .v-day-tabs button:hover,
+.voyage .v-guide-tabs button:hover {
+  border-color: var(--v-green);
+  background: #fffbf0;
+}
+.voyage .v-day-tabs button[aria-selected="true"],
+.voyage .v-guide-tabs button[aria-pressed="true"] {
+  color: var(--v-cream);
+  background: var(--v-green);
+  border-color: var(--v-green);
+}
+.voyage .v-day-number {
+  color: var(--v-rust);
+}
+.voyage .v-day-tabs strong,
+.voyage .v-day-tabs small {
+  display: block;
+}
+.voyage .v-day-tabs [aria-selected="true"] .v-day-number,
+.voyage .v-day-tabs [aria-selected="true"] small {
+  color: var(--v-gold-text);
+}
+.voyage .v-day-tabs button {
+  position: relative;
+}
+/* A tag on the tab's top edge, so it never squeezes the date. */
+.voyage .v-main-day {
+  position: absolute;
+  top: -11px;
+  right: 12px;
+  padding-block: 2px;
+  background: #fffbf0;
+}
+.voyage .v-day-tabs [aria-selected="true"] .v-main-day {
+  color: var(--v-ink);
+  background: var(--v-gold-text);
+  border-color: var(--v-gold-text);
+}
+.v-day-heading {
+  max-width: 860px;
+  padding-block: 40px 32px;
+}
+.voyage .v-day-heading h3 {
+  margin-top: 16px;
+}
+.voyage .v-day-heading > p {
+  margin-top: 12px;
+}
+.v-itinerary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+.v-list-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.v-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: v-rise 0.35s ease-out;
+}
+.v-stop {
+  position: relative;
+  display: flex;
+  gap: 16px;
+}
+.v-stop-rail {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  padding-top: 20px;
+}
+.v-stop:not(:last-child) .v-stop-rail::after {
+  content: "";
+  position: absolute;
+  top: 56px;
+  bottom: -16px;
+  left: 15px;
+  width: 1px;
+  background: var(--v-line-strong);
+}
+.voyage .v-stop-rail > span {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--v-green);
+  letter-spacing: 0;
+  background: #fffbf0;
+  border: 1px solid var(--v-line-strong);
+  border-radius: 50%;
+}
+.voyage .v-stop-card {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+.v-stop-content {
+  flex: 1;
+  min-width: 0;
+}
+.v-stop-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.voyage .v-stop-meta time {
+  color: var(--v-rust);
+}
+.voyage .v-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.voyage .v-stop-card p {
+  margin-top: 8px;
+}
+.voyage .v-stop-card small {
+  display: block;
+  margin-top: 8px;
+}
+.v-stop-photo {
+  flex: 0 0 104px;
+  width: 104px;
+  height: 128px;
+  object-fit: cover;
+  border-radius: var(--v-control-radius);
+}
+.v-photo-fallback {
+  display: grid;
+  place-items: center;
+  color: var(--v-muted);
+  background: rgb(42 34 28 / 0.08);
+}
+.v-route-aside {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 16px;
+}
+.v-map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.v-map-heading > svg {
+  color: var(--v-rust);
+}
+.voyage .v-map-heading h3 {
+  margin-top: 4px;
+}
+.v-map-switch {
+  display: flex;
+  gap: 4px;
+  margin-block: 16px;
+  padding: 4px;
+  background: rgb(42 34 28 / 0.08);
+  border-radius: var(--v-control-radius);
+}
+.voyage .v-map-switch button {
+  flex: 1;
+  min-height: 44px;
+  color: var(--v-ink);
+  font-weight: 700;
+  border-radius: 7px;
+}
+.voyage .v-map-switch button[aria-pressed="true"] {
+  color: var(--v-cream);
+  background: var(--v-green);
+}
+.voyage .v-route-map,
+.voyage .v-guide-map {
+  isolation: isolate;
+  height: 320px;
+  border: 1px solid var(--v-line);
+  border-radius: var(--v-control-radius);
+  box-shadow: none;
+}
+.voyage .v-map-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+}
+.v-green-dot {
+  display: inline-block;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--v-green);
+}
+.voyage .v-map-help {
+  margin-top: 4px;
+}
+.voyage .v-note {
+  display: flex;
+  gap: 16px;
+}
+.v-note > svg {
+  flex-shrink: 0;
+  color: var(--v-rust);
+}
+.voyage .v-note p {
+  margin-block: 4px;
+}
+.v-margin-note {
+  padding: 8px 12px;
+  text-align: center;
+}
+.voyage .v-margin-note > span {
+  color: var(--v-rust);
+}
+
+/* ── Discover ───────────────────────────────────────────────────────────── */
+.v-guide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.voyage .v-guide-tabs button > span {
+  opacity: 0.85;
+}
+.v-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 20px;
+}
+.voyage .v-filters button {
+  min-height: 44px;
+  padding: 8px 16px;
+  color: var(--v-ink);
+  background: transparent;
+  border: 1px solid var(--v-line-strong);
+  border-radius: 999px;
+}
+.voyage .v-filters button:hover {
+  border-color: var(--v-green);
+  background: #fffbf0;
+}
+.voyage .v-filters button[aria-pressed="true"] {
+  color: var(--v-cream);
+  font-weight: 700;
+  background: var(--v-green);
+  border-color: var(--v-green);
+}
+.v-result-count {
+  margin-left: auto;
+}
+.v-discovery-map {
+  margin-bottom: 32px;
+}
+.voyage .v-guide-map {
+  height: 340px;
+  border-radius: var(--v-card-radius);
+}
+.voyage .v-discovery-map > p {
+  margin-top: 12px;
+  text-align: center;
+}
+.v-places-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.voyage .v-place-card {
+  padding: 0;
+  overflow: hidden;
+  transition:
+    transform 0.18s,
+    border-color 0.18s;
+}
+.voyage .v-place-card.is-selected {
+  outline: 3px solid var(--v-green);
+  outline-offset: 3px;
+}
+.v-place-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+.v-place-image > img,
+.v-place-image > .v-photo-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.voyage .v-place-number {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--v-green);
+  letter-spacing: 0;
+  background: #fffbf0;
+  border-radius: 50%;
+}
+.voyage .v-place-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: #fffbf0;
+}
+.v-place-body {
+  padding: var(--v-card-pad);
+}
+.voyage .v-place-body > .v-eyebrow {
+  color: var(--v-rust);
+}
+.voyage .v-place-body h3 {
+  margin-top: 8px;
+}
+.voyage .v-place-body > p:not(.v-eyebrow) {
+  margin-top: 12px;
+}
+.voyage .v-place-body > .v-dish {
+  color: var(--v-rust);
+  font-weight: 700;
+}
+.voyage .v-place-body > .v-place-tip {
+  padding-left: 12px;
+  color: var(--v-ink);
+  border-left: 2px solid var(--v-gilt);
+}
+.v-place-body > .v-pill {
+  margin-top: 12px;
+}
+.v-pass-strategy,
+.v-boarding {
+  margin-top: 32px;
+}
+.voyage .v-pass-strategy,
+.voyage .v-boarding {
+  padding: 0;
+}
+.voyage summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 16px var(--v-card-pad);
+  list-style: none;
+  border-radius: var(--v-card-radius);
+}
+.voyage summary::-webkit-details-marker {
+  display: none;
+}
+.voyage summary > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.voyage summary > span:last-child {
+  color: var(--v-rust);
+  white-space: nowrap;
+}
+.voyage summary:hover {
+  background: rgb(255 251 240 / 0.6);
+}
+.voyage details[open] > summary {
+  border-bottom: 1px solid var(--v-line);
+  border-radius: var(--v-card-radius) var(--v-card-radius) 0 0;
+}
+.v-pass-content,
+.v-boarding-content {
+  padding: var(--v-card-pad);
+}
+.v-pass-content > p,
+.v-boarding-content > p {
+  margin-bottom: 20px;
+}
+.v-pass,
+.v-boarding-card {
+  padding-top: 16px;
+  border-top: 1px solid var(--v-line-strong);
+}
+.voyage .v-pass h3 {
+  margin-block: 12px 4px;
+}
+.voyage .v-pass p {
+  margin-block: 8px;
+}
+.voyage .v-pass .v-card-topline strong {
+  font: 700 17px/1.4 var(--v-text);
+}
+
+/* ── Music ──────────────────────────────────────────────────────────────── */
+.v-music-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.v-music-icon {
+  font:
+    400 28px/1 Georgia,
+    serif;
+  color: var(--v-rust);
+}
+.v-music-card > .v-eyebrow {
+  margin-top: 20px;
+}
+.voyage .v-music-card h3 {
+  margin-top: 8px;
+}
+.voyage .v-music-card > p:not(.v-eyebrow) {
+  margin-top: 12px;
+  color: var(--v-muted);
+}
+.voyage .v-music-card > .v-venue {
+  color: var(--v-ink);
+  font-weight: 700;
+}
+.voyage .v-music-outside .v-pill {
+  color: var(--v-muted);
+  background: transparent;
+  border-color: var(--v-line-strong);
+}
+
+/* ── Trip essentials ────────────────────────────────────────────────────── */
+.v-booking-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.voyage .v-flight-card > p {
+  margin-top: 12px;
+}
+.v-flight-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-block: 20px;
+}
+.v-flight-route > div:not(.v-flight-line) {
+  display: flex;
+  flex-direction: column;
+}
+.v-flight-route > div:last-child {
+  text-align: right;
+}
+.v-flight-line {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--v-rust);
+}
+.v-flight-line::after {
+  content: "";
+  order: 1;
+  width: 100%;
+  height: 1px;
+  background: var(--v-line-strong);
+}
+.voyage .v-flight-line > span {
+  order: 2;
+  color: var(--v-muted);
+}
+.voyage .v-flight-date {
+  padding-top: 16px;
+  color: var(--v-ink);
+  border-top: 1px solid var(--v-line);
+}
+.v-boarding-content > .grid {
+  margin-top: 20px;
+}
+.v-boarding-card a {
+  display: block;
+}
+.v-boarding-card img {
+  width: 100%;
+  margin-block: 12px;
+  border: 1px solid var(--v-line);
+  border-radius: var(--v-control-radius);
+}
+.v-stays {
+  margin-top: 32px;
+}
+.voyage .v-stay-card {
+  display: flex;
+  gap: 20px;
+}
+.voyage .v-stay-card h3 {
+  margin-top: 8px;
+}
+.voyage .v-stay-card p:not(.v-eyebrow) {
+  margin-top: 8px;
+}
+.voyage .v-stay-card .v-address {
+  color: var(--v-ink);
+  font-weight: 700;
+}
+.v-stay-card .v-text-link {
+  margin-top: 8px;
+}
+
+/* ── Sign-off and footer ────────────────────────────────────────────────── */
+.voyage .v-signoff {
+  width: 100%;
+  max-width: none;
+  padding: 104px 24px;
+  color: var(--v-cream);
+  text-align: center;
+  background: rgb(16 48 40 / 0.9);
+}
+.voyage .v-signoff .v-eyebrow {
+  justify-content: center;
+  color: var(--v-gold-text);
+}
+.voyage .v-signoff h2 {
+  margin-top: 20px;
+}
+.voyage .v-signoff h2 em {
+  font-style: normal;
+  color: var(--v-gold-text);
+}
+.v-signoff .v-button {
+  margin-top: 32px;
+}
+.voyage .v-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 24px 96px;
+  color: var(--v-muted);
+}
+.voyage .v-footer > a:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--v-rust);
+  font-weight: 700;
+}
+.voyage .v-footer > a:last-child:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── Step 7: the Cmd/Ctrl+K palette ─────────────────────────────────────── */
+.v-palette-scrim {
+  position: fixed;
+  z-index: 1400;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 16px 16px;
+  background: rgb(16 48 40 / 0.55);
+  animation: v-fade 0.15s ease-out;
+}
+.v-palette {
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%);
+  max-height: min(560px, 76vh);
+  overflow: hidden;
+  color: var(--v-ink);
+  background: rgb(255 251 240 / 0.9);
+  border: 1px solid var(--v-line);
+  border-radius: var(--v-card-radius);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.75),
+    0 2px 4px rgb(4 20 16 / 0.2),
+    0 30px 70px -20px rgb(4 20 16 / 0.7);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+}
+.v-palette-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--v-line);
+}
+.v-palette-field svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--v-muted);
+}
+.voyage .v-palette-input {
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  color: var(--v-ink);
+  font-weight: 400;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+.voyage .v-palette-input::placeholder {
+  color: var(--v-muted);
+}
+.v-palette-list {
+  flex: 1;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.voyage .v-palette-group > p {
+  padding: 12px 12px 6px;
+  color: var(--v-muted);
+}
+.voyage .v-palette-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-weight: 700;
+  border-radius: var(--v-control-radius);
+  cursor: pointer;
+}
+.voyage .v-palette-option > span {
+  flex-shrink: 0;
+  max-width: 70%;
+}
+.voyage .v-palette-option small {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--v-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.voyage .v-palette-option[aria-selected="true"] {
+  color: var(--v-cream);
+  background: var(--v-green);
+}
+.voyage .v-palette-option[aria-selected="true"] small {
+  color: var(--v-gold-text);
+}
+.v-palette-empty {
+  padding: 28px 12px;
+  color: var(--v-muted);
+  text-align: center;
+}
+.voyage .v-palette-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding: 12px 20px;
+  color: var(--v-muted);
+  border-top: 1px solid var(--v-line);
+}
+.v-palette-foot kbd {
+  margin-right: 6px;
+  padding: 2px 6px;
+  font: inherit;
+  color: var(--v-ink);
+  border: 1px solid var(--v-line-strong);
+  border-radius: 5px;
+}
+
+/* ── Shared map and music button, rethemed only inside this route ───────── */
+.voyage .leaflet-container {
+  color: var(--v-ink);
+  background: #e9e4d6;
+  font-family: var(--v-text);
+}
+.voyage .leaflet-popup-content-wrapper,
+.voyage .leaflet-popup-tip,
+.voyage .leaflet-bar a {
+  color: var(--v-ink);
+  background: #fffbf0;
+  border-color: var(--v-line);
+}
+.voyage .leaflet-popup-content {
+  color: var(--v-ink);
+}
+.voyage .leaflet-bar a:hover {
+  background: #f4ebd6;
+}
+.voyage .tr-pin {
+  color: #fff;
+  border-color: #fffbf0;
+}
+.voyage .leaflet-popup-content [class*="bg-white/"] {
+  background: #fffbf0 !important;
+}
+.voyage .leaflet-popup-content [class*="text-"] {
+  color: var(--v-ink);
+}
+.voyage .leaflet-popup-content a {
+  color: var(--v-rust);
+  text-decoration: underline;
+}
+body:has(.voyage) > .fixed {
+  --panel: #fffbf0;
+  --gold: #b08a45;
+  --gold-soft: #1a4a3c;
+}
+body:has(.voyage) .fresco-stage,
+body:has(.voyage) .fresco-wash {
+  display: none;
+}
+
+@keyframes v-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes v-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes v-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+@media (max-width: 1150px) {
+  .v-container,
+  .voyage .v-palazzo-caption {
+    width: calc(100% - 64px);
+  }
+  .v-nav-cta,
+  .v-desktop-nav .v-nav-group-label,
+  .v-trip-year {
+    display: none !important;
+  }
+  .v-hero {
+    gap: 48px;
+  }
+  .voyage .v-date-stamp {
+    right: -12px;
+  }
+  .v-places-grid,
+  .v-music-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v-itinerary-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+  .v-stop-photo {
+    flex-basis: 80px;
+    width: 80px;
+    height: 100px;
+  }
+}
+@media (max-width: 900px) {
+  .v-desktop-nav {
+    display: none;
+  }
+  .v-menu-button {
+    display: inline-flex !important;
+  }
+  .v-search kbd {
+    display: none;
+  }
+  .v-hero {
+    grid-template-columns: 1fr;
+    padding-block: 48px 72px;
+  }
+  .v-section-heading,
+  .v-gallery-heading {
+    display: block;
+  }
+  .voyage .v-section-description,
+  .voyage .v-gallery-heading > p {
+    max-width: 52ch;
+    margin-top: 16px;
+  }
+  .v-section {
+    padding-block: 64px;
+  }
+  .v-shortcuts,
+  .v-art-gallery {
+    grid-template-columns: 1fr;
+  }
+  .v-artwork-dome {
+    max-width: 360px;
+  }
+  .v-day-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  .v-itinerary-grid {
+    grid-template-columns: 1fr;
+  }
+  .v-route-aside {
+    position: static;
+    grid-row: 1;
+  }
+  .v-margin-note {
+    display: none;
+  }
+  .v-trip-strip {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  .voyage {
+    --v-card-pad: 20px;
+  }
+  .v-container,
+  .voyage .v-palazzo-caption {
+    width: calc(100% - 40px);
+  }
+  .v-nav {
+    height: 64px;
+    gap: 8px;
+  }
+  .v-search > span,
+  .v-brand-mark {
+    display: none;
+  }
+  .v-hero {
+    gap: 56px;
+    padding-top: 36px;
+  }
+  .voyage .v-hero h1 {
+    font-size: 16vw;
+  }
+  .v-hero-buttons > * {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .v-hero-visual {
+    height: 420px;
+    width: calc(100% - 16px);
+  }
+  .voyage .v-date-stamp {
+    right: -8px;
+    width: 156px;
+    padding: 12px;
+  }
+  .v-image-caption {
+    left: 20px;
+    right: 140px;
+  }
+  .voyage .v-palazzo-caption {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .v-trip-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .v-gallery {
+    padding-top: 56px;
+  }
+  .v-places-grid,
+  .v-music-grid,
+  .v-booking-grid {
+    grid-template-columns: 1fr;
+  }
+  .v-stop {
+    gap: 10px;
+  }
+  .v-stop-rail {
+    width: 28px;
+  }
+  .voyage .v-stop-rail > span {
+    width: 28px;
+    height: 28px;
+  }
+  .v-stop:not(:last-child) .v-stop-rail::after {
+    left: 13px;
+  }
+  .voyage .v-stop-card {
+    flex-direction: column-reverse;
+    gap: 16px;
+  }
+  .v-stop-photo {
+    flex-basis: auto;
+    width: 100%;
+    height: 168px;
+  }
+  .voyage .v-guide-tabs button {
+    flex: 1 1 100%;
+  }
+  .v-result-count {
+    width: 100%;
+    margin-left: 0;
+  }
+  .v-tile-icon {
+    display: none;
+  }
+  .v-shortcut .v-tile-icon {
+    display: grid;
+  }
+  .v-flight-route {
+    gap: 12px;
+  }
+  .voyage .v-signoff {
+    padding-block: 80px;
+  }
+  .voyage .v-footer {
+    flex-wrap: wrap;
+  }
+  .voyage .v-footer > p {
+    order: 3;
+    width: 100%;
+  }
+  .v-palette-scrim {
+    padding-top: 72px;
+  }
+  .v-palette-foot span:nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voyage *,
+  .voyage *::before,
+  .voyage *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .voyage {
+    --v-card-bg: #fffbf0;
+  }
+  .v-header,
+  .v-palette {
+    background: #fffbf0;
+  }
+}
+@media print {
+  .voyage::before,
+  .v-header,
+  .v-shortcuts,
+  .v-route-aside,
+  .v-discovery-map,
+  .v-signoff,
+  .v-footer,
+  .v-hero-visual,
+  .v-gallery,
+  .v-palazzo-caption {
+    display: none;
+  }
+  .voyage .v-palazzo {
+    color: #000;
+    background: #fff;
+  }
+  .voyage .v-hero h1 em,
+  .voyage .v-hero-intro {
+    color: #000;
+  }
+  .v-container {
+    width: 100%;
+  }
+  .v-hero,
+  .v-itinerary-grid,
+  .v-places-grid {
+    display: block;
+  }
+  .v-section {
+    padding-block: 24px;
+  }
+  .v-stop-card,
+  .v-place-card {
+    break-inside: avoid;
+  }
+}
